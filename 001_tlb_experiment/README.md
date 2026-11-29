@@ -44,20 +44,14 @@ To remove the right again when you're done:
 powershell -ExecutionPolicy Bypass -File .\grant_lock_pages.ps1 -Revoke
 ```
 
-## 2. Build or download
+## 2. Build
 
-**Building it yourself is recommended**, so you know exactly what you run:
+Build it from the source in this folder, so you know exactly what you run. Pick one:
 
 - **Visual Studio** (x64 Native Tools Command Prompt): `cl /O2 /EHsc /std:c++17 tlb_bench.cpp`
 - **MSYS2 / MinGW**: `g++ -O2 -march=native -std=c++17 -o tlb_bench.exe tlb_bench.cpp`
 
-`tlb_bench.exe` in this folder is a prebuilt copy, cross-compiled from `tlb_bench.cpp` (Zig/Clang, x86-64, statically linked). It isn't signed, so Windows SmartScreen may warn you. SHA-256:
-
-```
-be056f86d7c4cd7c83e9acecc82507d13040b6cbfedd84d1643f39871225296e
-```
-
-Check it in PowerShell with `Get-FileHash .\tlb_bench.exe`.
+Both produce `tlb_bench.exe`.
 
 ## 3. Run
 
